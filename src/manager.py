@@ -24,13 +24,15 @@ class Manager:
                 return False
         return True
     
-    def get_apartment_costs(self, apartment_key:str, year:int, month:int) -> float | None:
+    def get_apartment_costs(self, apartment_key:str, year:int=None, month:int=None) -> float | None:
         total_bills=0.0
         is_apartment=False
+        if not ((month is None or (1<=month<=12 and isinstance(month, int))) and (year is None or isinstance(year, int))):
+            return None
         for bill in self.bills:
             if bill.apartment==apartment_key:
                 is_apartment=True
-                if bill.settlement_month==month and bill.settlement_year==year:
+                if year is None or (bill.settlement_year==year and (bill.settlement_month==month or month is None)):
                     total_bills+=bill.amount_pln
         if is_apartment:
             return total_bills

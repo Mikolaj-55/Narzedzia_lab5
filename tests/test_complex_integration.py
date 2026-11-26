@@ -51,3 +51,15 @@ def test_apartment_costs_with_optional_parameters():
 
     costs = manager.get_apartment_costs('apart-polanka')
     assert costs == 3532.0
+
+    costs = manager.get_apartment_costs('apart-polanka', 2024, 1.5)
+    assert costs is None
+
+    costs = manager.get_apartment_costs('apart-polanka', 2024, 13)
+    assert costs is None
+
+    costs = manager.get_apartment_costs('apart-polanka', 2024, 0)
+    assert costs is None
+
+    costs = manager.get_apartment_costs('apart-polanka', 2024.5, 1)
+    assert costs is None
